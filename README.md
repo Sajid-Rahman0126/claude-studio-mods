@@ -23,10 +23,10 @@ Swap `secret-guard` for `touched-files` or `kanban-status` to install the others
 ## The mods
 
 ### secret-guard
-Blocks Claude's Read, Edit and Write tools, and shell commands, from touching files that usually hold secrets: `.env` and `.env.*`, `*.pem` / `*.key` / `*.p12`, SSH private keys, `~/.aws/credentials`, `.npmrc`, `.netrc`, `.pypirc`, Docker and GitHub CLI auth files, and `*credentials*.json` / `*service-account*.json`. Template files such as `.env.example` stay allowed. Symlinks are followed, so a harmless-looking link to a key is still blocked. When it blocks something, Claude is told why, and you see a short notice.
+Blocks Claude's Read, Edit, Write and Grep tools, and shell commands, from touching files that usually hold secrets: `.env` and `.env.*`, `*.pem` / `*.key` / `*.p12`, SSH private keys, `~/.aws/credentials`, `.npmrc`, `.netrc`, `.pypirc`, Docker and GitHub CLI auth files, and `*credentials*.json` / `*service-account*.json`. Template files such as `.env.example` stay allowed. Symlinks are followed, so a harmless-looking link to a key is still blocked. When it blocks something, Claude is told why, and you see a short notice.
 
-- **Access it uses:** checks the path of each Read, Edit, Write and Bash call, and looks up where a path really points. It never reads file contents and never uses the network.
-- **Limits:** this is a deny-list, so it is best effort. Hard links, copies under a new name, or a script that builds the path at run time can get past it. Treat it as a seatbelt, not a vault.
+- **Access it uses:** checks the path of each Read, Edit, Write, Grep and Bash call, and the file filter of each Grep, and looks up where a path really points. It never reads file contents and never uses the network.
+- **Limits:** this is a deny-list, so it is best effort. Hard links, copies under a new name, or a script that builds the path at run time can get past it. A Grep over a whole folder isn't blocked, so it can still match inside a secret file in that folder unless the search skips it. Treat it as a seatbelt, not a vault.
 
 ### touched-files
 Keeps a list of every file Claude edited or wrote in this session. The status line shows a count, and `/touched` opens a pane with each file and how many times it changed. Press a file in the pane to add it to your prompt as an `@` mention.
