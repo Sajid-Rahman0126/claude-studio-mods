@@ -20,3 +20,8 @@ export function shortPath(path: string, cwd: string): string {
   const base = cwd.endsWith('/') ? cwd : `${cwd}/`
   return path.startsWith(base) ? path.slice(base.length) : path
 }
+
+// What a row press puts in the prompt: an @-mention of the file, added at the cursor.
+export function mentionFill(short: string): { text: string; mode: 'insert' } {
+  return { text: `@${short} `, mode: 'insert' }
+}

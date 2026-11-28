@@ -46,3 +46,35 @@ describe('touched-files hooks', () => {
     expect(lines).toEqual(['✎ 1 file changed (1 edit)'])
   })
 })
+
+describe('touched-files pane', () => {
+  test('a row press puts an @-mention of the file in the prompt', async ($, on) => {
+    mock.clock(on)
+    const filled: string[] = []
+    on('prompt.fill', (_, e) => {
+      filled.push(`${e.mode}:${e.text}`)
+      return { isFilled: true, text: e.text, cursor: e.text.length }
+    })
+    on('session.cwd', () => ({ value: '/p' }))
+    on('ui.status', () => ({ value: undefined }))
+    on('tool.call', () => ({ result: {} as never }))
+    await $.tool.call({ tool: 'Edit', file_path: '/p/src/a.ts', old_string: 'a', new_string: 'b' })
+    const ui = await $.ui.mount({
+      plugin: 'touched-files',
+      surface: 'terminal',
+      component: 'Pane',
+      requestId: 'touched-files',
+      props: {
+        title: 'Changed files',
+        isFocused: true,
+        bodyColumns: 40,
+        placement: 'dock',
+        scroll: { offset: 0, bodyRows: 20 },
+        view: {},
+      },
+    })
+    await ui.press({ key: 'file:/p/src/a.ts' })
+    expect(filled).toEqual(['insert:@src/a.ts '])
+    await ui.unmount()
+  })
+})
