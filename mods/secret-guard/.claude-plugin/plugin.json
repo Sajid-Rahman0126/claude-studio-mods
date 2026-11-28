@@ -1,7 +1,8 @@
 {
   "name": "secret-guard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Stops Claude from reading or editing .env files, private keys and credential files, including through symlinks and shell commands",
   "author": { "name": "Sajid Rahman" },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": { "claude-code": ">=2.1.287" }
 }

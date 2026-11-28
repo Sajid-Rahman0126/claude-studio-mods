@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import { record, shortPath, statusText } from './touches'
+import { mentionFill, record, shortPath, statusText } from './touches'
 
 const PANE = 'touched-files'
 const files = atom({ plugin: 'touched-files', key: 'files' } as const, [])
@@ -52,11 +52,14 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column">
         {list.length === 0 && <Text dimColor>No files changed yet this session.</Text>}
-        {list.slice(0, room).map(item => (
-          <Text>
-            {shortPath(item.path, cwd)} <Text dimColor>×{item.edits}</Text>
-          </Text>
-        ))}
+        {list.slice(0, room).map(item => {
+          const short = shortPath(item.path, cwd)
+          return (
+            <Button key={`file:${item.path}`} label={short} onPress={() => $.prompt.fill(mentionFill(short))}>
+              {short} <Text dimColor>×{item.edits}</Text>
+            </Button>
+          )
+        })}
         {list.length > room && <Text dimColor>+{list.length - room} more</Text>}
         <Button
           key="clear"

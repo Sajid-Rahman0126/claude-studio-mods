@@ -1,8 +1,9 @@
 {
   "name": "touched-files",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Keeps a running list of every file Claude edited or wrote this session: a count in the status line and a /touched pane",
   "author": { "name": "Sajid Rahman" },
   "license": "MIT",
+  "engines": { "claude-code": ">=2.1.295" },
   "types": "./types/index.d.ts"
 }

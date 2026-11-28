@@ -48,7 +48,7 @@ export const register: Register = (on, options) => {
       <Box flexDirection="column">
         {now.columns.map(column => (
           <Box flexDirection="column">
-            <Text bold>
+            <Text weight="semibold">
               {column.name} ({column.open.length}{column.done ? `, ${column.done} done` : ''})
             </Text>
             {column.open.map(card => <Text>• {card}</Text>)}

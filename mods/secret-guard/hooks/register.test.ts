@@ -24,4 +24,22 @@ describe('secret-guard hooks', () => {
     const ran = await $.tool.call({ tool: 'Edit', file_path: '/project/.env.example', old_string: 'a', new_string: 'b' })
     expect(ran.deny).toBe('reached-the-tool')
   })
+
+  test('denies a search inside an env file', async ($, on) => {
+    on('tool.call', () => ({ deny: 'reached-the-tool' }))
+    const ran = await $.tool.call({ tool: 'Grep', pattern: 'KEY', path: '/project/.env.local' })
+    expect(ran.deny?.startsWith('secret-guard:')).toBe(true)
+  })
+
+  test('denies a search limited to key files by glob', async ($, on) => {
+    on('tool.call', () => ({ deny: 'reached-the-tool' }))
+    const ran = await $.tool.call({ tool: 'Grep', pattern: 'BEGIN', glob: '*.pem' })
+    expect(ran.deny?.startsWith('secret-guard:')).toBe(true)
+  })
+
+  test('lets ordinary searches reach the tool', async ($, on) => {
+    on('tool.call', () => ({ deny: 'reached-the-tool' }))
+    const ran = await $.tool.call({ tool: 'Grep', pattern: 'TODO', path: '/project/src', glob: '*.ts' })
+    expect(ran.deny).toBe('reached-the-tool')
+  })
 })
