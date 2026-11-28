@@ -1,9 +1,10 @@
 {
   "name": "kanban-status",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shows your Obsidian Kanban board (BOARD.md) in the status line, with a /board pane listing every card",
   "author": { "name": "Sajid Rahman" },
   "license": "MIT",
+  "engines": { "claude-code": ">=2.1.299" },
   "types": "./types/index.d.ts",
   "userConfig": {
     "file": {
